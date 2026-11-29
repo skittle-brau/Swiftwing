@@ -9,6 +9,10 @@ credentials or other details of the school's infrastructure here, in commits or
 in PR descriptions. Ask the user for the production server's address when it's
 needed, and write commands for it with a placeholder (`root@<server>`).
 
+**Start of a session:** read `docs/STATUS.md` (current state, open items,
+history). Keep it up to date: when a PR is opened or merged, a test round is
+done or a decision is made, update `STATUS.md` in the same branch.
+
 ## What this is
 
 **Swiftwing** (formerly "Atelier Email Builder"): a drag-and-drop HTML email
@@ -134,13 +138,5 @@ back to an existing `atelier.db`.
 
 ## Open items
 
-1. PR #12 (install script re-runs itself + this file): after merge, run the
-   install script once more; that run also creates the backup timer from #11
-   (verify with `systemctl list-timers swiftwing-backup`).
-2. Synergetic round 2 (above), then stage 2 rules.
-3. Later, when the user says production is ready: Podman deployment: GitHub
-   Actions builds an image to GHCR (user to choose: on release tags → `:stable`,
-   or every merge → `:latest`; public or private image), Quadlet
-   `.container` with `AutoUpdate=registry`, `HEALTHCHECK` + `Notify=healthy` for
-   rollback, fully-qualified base image in the Dockerfile, host-side nightly and
-   pre-update `podman exec … backup`.
+See `docs/STATUS.md` (kept current). Detailed plans: `docs/synergetic-tests/ROUND2.md`
+and `docs/PODMAN-PLAN.md`.
